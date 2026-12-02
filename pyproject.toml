@@ -10,12 +10,14 @@ authors = [
     { name = "Verbindingsteam" },
     { name = "Raoul Linnenbank", email = "58594297+rflinnenbank@users.noreply.github.com" },
 ]
-requires-python = ">=3.12,<3.14"
+requires-python = ">=3.12,<3.16"
 readme = "README.md"
 classifiers = [
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
 ]
 dependencies = [
     "accept-types>=0.4.1,<0.5.0",
@@ -23,6 +25,7 @@ dependencies = [
     "cfgrib>=0.9.15.1,<0.10.0.0",
     "dask>=2026.8.0,<2027.0.0",
     "eccodes>=2.50.0,<3.0.0",
+    "eccodeslib>=2.50.0.34,<2.51.0; sys_platform != 'win32'",
     "fastapi>=0.162.0,<0.170.0",
     "geopy>=2.5.0,<3.0.0",
     "gunicorn>=26.2.0,<27.0.0",

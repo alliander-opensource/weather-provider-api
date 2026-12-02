@@ -19,7 +19,7 @@ jobs:
   tests-and-sonarcloud:
     strategy:
       matrix:
-        version: ["3.13"]
+        version: [ "3.15" ]
     name: Testing and updating SonarCloud
     runs-on: mgd-ubuntu24-x64-4c16g
     permissions:
@@ -45,10 +45,6 @@ jobs:
       # Install required dependencies
       - name: Install dependencies
         run: uv sync
-      # Install ecCodes dependencies
-      - name: Install ecCodes
-        run: sudo apt-get update && sudo apt-get install -y libeccodes0 libeccodes-dev
-
       # Run tests with coverage. Coverage flags are passed explicitly here (not via addopts)
       # so local/PyCharm runs are not forced to use pytest-cov. This writes coverage.xml
       # (consumed by SonarCloud below) and prints the terminal report.
@@ -60,7 +56,7 @@ jobs:
           KNMI_DATA_PLATFORM_KEY: ${{ secrets.KNMI_DATA_PLATFORM_KEY }}
         run: uv run pytest --cov --cov-branch --cov-report=xml --cov-report=term-missing
       # Upload coverage data to SonarCloud.io
-      - if: matrix.version == '3.13'
+      - if: matrix.version == '3.15'
         name: Update SonarCloud.io
         uses: SonarSource/sonarqube-scan-action@e805d875275f728fac1885b413934be6d7c63f65 # v8.4.1
         env:
