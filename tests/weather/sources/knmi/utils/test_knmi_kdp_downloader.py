@@ -5,10 +5,10 @@
 from pathlib import Path
 
 import pytest
-from weather_provider_api.routers.weather.sources.knmi.client import (
+from weather_provider_api.weather.sources.__old_knmi_sources.knmi.client import (
     knmi_data_platform_downloader,
 )
-from weather_provider_api.routers.weather.sources.knmi.client.knmi_data_platform_downloader import (
+from weather_provider_api.weather.sources.__old_knmi_sources.knmi.client.knmi_data_platform_downloader import (
     KNMIDataPlatFormDownloadClient,
 )
 

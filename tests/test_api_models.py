@@ -4,10 +4,10 @@
 
 from datetime import UTC, datetime
 
-from weather_provider_api.routers.weather.api_models import ScientificJSONResponse
+from weather_provider_api.weather.api.responses import ScientificJSONResponse
 
 
-# The custom float encoder is the sole function inside api_models.py and is therefore the only thing that needs testing.
+# ScientificJSONResponse is the custom response implementation tested here.
 def test_custom_json_float_encoder():
     """Test the custom JSON float encoder for handling NaN and infinity values."""
     # Setting up generic weather output format, ready for value injection

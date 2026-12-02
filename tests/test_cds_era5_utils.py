@@ -10,8 +10,8 @@ import numpy as np
 import pytest
 import xarray as xr
 
-import weather_provider_api.routers.weather.sources.cds.client.era5_utils as era5_utils
-from weather_provider_api.routers.weather.sources.cds.client.cds_api_tools import CDSDataSets, CDSRequest
+import weather_provider_api.weather.sources.cds.client.era5_utils as era5_utils
+from weather_provider_api.weather.sources.cds.client.cds_api_tools import CDSDataSets, CDSRequest
 
 
 def test_file_requires_update_for_supported_file_states(tmp_path: Path) -> None:
@@ -279,7 +279,7 @@ def test_era5_update_month_by_month_includes_lower_bound_month(monkeypatch: pyte
         era5_utils,
         "_era5_update_month",
         lambda _settings, update_month, _test_mode: processed_months.append(update_month)
-        or era5_utils.RepoUpdateResult.SUCCESS,
+                                                    or era5_utils.RepoUpdateResult.SUCCESS,
     )
     starting_moment = datetime.now(UTC)
 

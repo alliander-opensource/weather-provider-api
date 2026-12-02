@@ -8,10 +8,10 @@ import numpy as np
 import pytest
 import xarray as xr
 
-from weather_provider_api.routers.weather.base_models.repository import RepoDataFetchResult
-from weather_provider_api.routers.weather.sources.cds.models import era5sl
-from weather_provider_api.routers.weather.sources.cds.models.era5sl import ERA5SLModel
-from weather_provider_api.routers.weather.utils.geo_position import GeoPosition
+from weather_provider_api.weather.base_models.repository import RepoDataFetchResult
+from weather_provider_api.weather.sources.cds.models import era5sl
+from weather_provider_api.weather.sources.cds.models.era5sl import ERA5SLModel
+from weather_provider_api.weather.utils.geo_position import GeoPosition
 
 
 class _FakeRepository:
@@ -19,7 +19,11 @@ class _FakeRepository:
     newest_date_available = date(2026, 9, 17)
 
     def retrieve_data(self, **kwargs):
-        return xr.Dataset({"2m_temperature": ("time", np.array([280.0]))}, coords={"time": [datetime(2026, 9, 1)]}), RepoDataFetchResult.SUCCESS
+        dataset = xr.Dataset(
+            {"2m_temperature": ("time", np.array([280.0]))},
+            coords={"time": [datetime(2026, 9, 1)]},
+        )
+        return dataset, RepoDataFetchResult.SUCCESS
 
 
 def _model(monkeypatch: pytest.MonkeyPatch) -> ERA5SLModel:

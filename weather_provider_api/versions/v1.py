@@ -5,7 +5,7 @@
 from fastapi import FastAPI
 
 from weather_provider_api.config import APP_CONFIG, APP_SERVER
-from weather_provider_api.routers.weather.api_view_v1 import app as weather_router
+from weather_provider_api.weather.api.v1 import app as weather_router
 
 app = FastAPI(
     version=APP_CONFIG["api_v1"]["implementation"],

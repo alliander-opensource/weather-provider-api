@@ -4,12 +4,12 @@
 
 import pytest
 
-from weather_provider_api.routers.weather.api_models import get_weather_content_request_multi_location_query
-from weather_provider_api.routers.weather.api_view_v2 import (
+from weather_provider_api.versions.v2 import app
+from weather_provider_api.weather.api.schemas import get_weather_content_request_multi_location_query
+from weather_provider_api.weather.api.v2 import (
     get_sync_weather_multi_loc,
     header_accept_type,
 )
-from weather_provider_api.versions.v2 import app
 
 
 @pytest.mark.parametrize(

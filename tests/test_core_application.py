@@ -6,7 +6,7 @@ import asyncio
 
 from weather_provider_api.app_version import APP_VERSION
 from weather_provider_api.core.application import WPLA_APPLICATION
-from weather_provider_api.routers.weather.sources.weather_alert.weather_alert import WeatherAlert
+from weather_provider_api.weather.sources.__old_knmi_sources.weather_alert.weather_alert import WeatherAlert
 
 
 def test_application_metadata_and_mounted_routes() -> None:

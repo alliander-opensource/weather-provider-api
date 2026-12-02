@@ -10,11 +10,11 @@ import pandas as pd
 import pytest
 import xarray as xr
 
-from weather_provider_api.routers.weather.api_models import (
-    ResponseFormat,
+from weather_provider_api.weather.api.responses import ResponseFormat
+from weather_provider_api.weather.api.schemas import (
     WeatherContentRequestQuery,
 )
-from weather_provider_api.routers.weather.utils.serializers import return_file_or_text_response
+from weather_provider_api.weather.utils.serializers import return_file_or_text_response
 
 
 class MockResponseFormat(StrEnum):

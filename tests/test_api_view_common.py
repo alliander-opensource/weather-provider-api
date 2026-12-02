@@ -11,14 +11,15 @@ import pytest
 import xarray as xr
 from fastapi import BackgroundTasks, HTTPException, Response
 
-import weather_provider_api.routers.weather.api_view_common as api_view_common
-from weather_provider_api.routers.weather.api_models import (
-    OutputUnit,
-    ResponseFormat,
+import weather_provider_api.weather.api.common as api_view_common
+from weather_provider_api.weather.api.responses import ResponseFormat
+from weather_provider_api.weather.api.schemas import (
     WeatherContentRequestQuery,
     WeatherFormattingRequestQuery,
 )
-from weather_provider_api.routers.weather.sources.weather_alert.weather_alert import WeatherAlert
+from weather_provider_api.weather.sources.__old_knmi_sources.weather_alert.weather_alert import WeatherAlert
+from weather_provider_api.weather.units import OutputUnit
+from weather_provider_api.weather.utils import serializers
 
 
 def _request_args() -> tuple[WeatherContentRequestQuery, WeatherFormattingRequestQuery]:
@@ -85,7 +86,7 @@ def test_get_weather_response_fetches_formats_and_registers_cleanup(monkeypatch:
         return Response(content=b"ok"), "temporary-response-file"
 
     monkeypatch.setattr(api_view_common, "controller", FakeController())
-    monkeypatch.setattr(api_view_common.serializers, "return_file_or_text_response", fake_serializer) # type: ignore
+    monkeypatch.setattr(serializers, "return_file_or_text_response", fake_serializer)  # type: ignore
     cleanup_tasks = BackgroundTasks()
 
     response = asyncio.run(
@@ -128,7 +129,7 @@ def test_get_weather_response_uses_accept_when_response_format_is_omitted(monkey
         return Response(content=b"ok"), None
 
     monkeypatch.setattr(api_view_common, "controller", FakeController())
-    monkeypatch.setattr(api_view_common.serializers, "return_file_or_text_response", fake_serializer)  # type: ignore
+    monkeypatch.setattr(serializers, "return_file_or_text_response", fake_serializer)  # type: ignore
 
     asyncio.run(
         api_view_common.get_weather_response(
@@ -162,7 +163,7 @@ def test_get_weather_response_uses_explicit_response_coordinates(monkeypatch: py
         return Response(content=b"ok"), None
 
     monkeypatch.setattr(api_view_common, "controller", FakeController())
-    monkeypatch.setattr(api_view_common.serializers, "return_file_or_text_response", fake_serializer) # type: ignore
+    monkeypatch.setattr(serializers, "return_file_or_text_response", fake_serializer)  # type: ignore
     explicit_coordinates = [(51.9, 4.9)]
 
     asyncio.run(
