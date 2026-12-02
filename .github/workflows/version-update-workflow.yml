@@ -19,7 +19,7 @@ jobs:
       cancel-in-progress: true
     strategy:
       matrix:
-        version: ["3.13"]
+        version: [ "3.15" ]
     name: Testing and updating SonarCloud
     runs-on: mgd-ubuntu24-x64-4c16g
     permissions:
@@ -46,7 +46,7 @@ jobs:
       - name: Regenerate uv.lock
         run: uv lock --upgrade
       # Open a PR with the regenerated lockfile (branch protection requires PRs)
-      - if: matrix.version == '3.13'
+      - if: matrix.version == '3.15'
         name: Open PR for regenerated uv.lock
         uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
         with:
@@ -63,9 +63,6 @@ jobs:
       # Install required dependencies
       - name: Install dependencies
         run: uv sync
-      # Install ecCodes dependencies
-      - name: Install ecCodes
-        run: sudo apt-get update && sudo apt-get install -y libeccodes0 libeccodes-dev
       # Run tests with coverage. Coverage flags are passed explicitly here (not via addopts)
       # so local/PyCharm runs are not forced to use pytest-cov. This writes coverage.xml
       # (consumed by SonarCloud below) and prints the terminal report.
@@ -77,7 +74,7 @@ jobs:
           KNMI_DATA_PLATFORM_KEY: ${{ secrets.KNMI_DATA_PLATFORM_KEY }}
         run: uv run pytest --cov --cov-branch --cov-report=xml --cov-report=term-missing
       # Upload coverage data to Sonar Source
-      - if: matrix.version == '3.13'
+      - if: matrix.version == '3.15'
         name: Update SonarCloud.io
         uses: SonarSource/sonarqube-scan-action@e805d875275f728fac1885b413934be6d7c63f65 # v8.4.1
         env:
@@ -109,7 +106,7 @@ jobs:
       - name: Python setup
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: '3.13'
+          python-version: '3.15'
       # Install required dependencies
       - name: Install dependencies
         run: uv sync --no-dev
