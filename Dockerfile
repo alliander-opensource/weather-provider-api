@@ -8,9 +8,10 @@ COPY --from=ghcr.io/astral-sh/uv:0.13.10@sha256:a3ea1357342c1a4bf9a0c53a3deb1b55
 WORKDIR /app
 COPY ./pyproject.toml ./uv.lock ./
 ENV UV_COMPILE_BYTECODE=1 \
-    UV_LINK_MODE=copy \
-    PYYAML_FORCE_LIBYAML=0
-RUN uv sync --locked --no-dev --no-install-project
+    UV_LINK_MODE=copy
+RUN uv sync --locked --no-dev --no-install-project --no-build --no-install-package pyyaml && \
+    PYYAML_FORCE_LIBYAML=0 uv pip install --no-deps \
+      'pyyaml @ https://files.pythonhosted.org/packages/05/8e/961c0007c59b8dd7729d542c61a4d537767a59645b82a0b521206e1e25c2/pyyaml-6.0.3.tar.gz#sha256=d76623373421df22fb4cf8817020cbb7ef15c725b9d5e45f17e189bfc384190f'
 
 FROM cgr.dev/chainguard/python:latest@sha256:5ead6b6baafa42750708f927b9caf2d724b8cefe436c95eec76de4deb678c429 AS base-image
 
