@@ -29,3 +29,12 @@ Beyond core data access, the project aims to:
 
 - **Lower the barrier for contributors** — developers with knowledge of unsupported datasets can implement their own compatible models and sources, guided entirely by the base classes, without prior familiarity with the WPL internals.
 - **Support modular adoption** — users can install and use only the specific sources and models they need, while retaining the ability to scale up to multiple sources and connect to the Weather Provider API for a fully functional, customisable API deployment.
+
+## Developing KDP-backed models
+
+See [KDP downloads and notifications](using_wpla/kdp-downloads.md) for reusable
+time-range synchronization and MQTT-triggered downloads. Existing KNMI models are
+not migrated by this infrastructure.
+
+The [new AROME implementation](using_wpla/arome.md) demonstrates range-based and
+continuous ingestion while remaining separate from the active legacy source.

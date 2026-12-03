@@ -213,17 +213,18 @@ def test_filter_file_list_down_to_wanted_files() -> None:
 def test_determine_suggested_file_handling(monkeypatch: pytest.MonkeyPatch) -> None:
     """Test the handling recommendation for new, processed, deprecated, and duplicate files."""
     repository = HarmonieAromeRepository()
-    file = {"filename": "knmi_arome_2026092200.tar", "size": 1} # type: ignore
+    file = {"filename": "knmi_arome_2026092200.tar", "size": 1}  # type: ignore
     downloader = repository.knmi_data_platform_downloader
 
     assert repository._determine_suggested_file_handling(file, []) == AromeSuggestedFileHandling.UPDATE  # type: ignore[reportPrivateUsage]
     assert (
-        repository._determine_suggested_file_handling(file, [{"state": "unexpected", "path": Path("file")}]) # type: ignore
+            repository._determine_suggested_file_handling(file, [{"state": "unexpected",
+                                                                  "path": Path("file")}])  # type: ignore
         == AromeSuggestedFileHandling.UPDATE  # type: ignore[reportPrivateUsage]
     )
     assert (
-        repository._determine_suggested_file_handling( # type: ignore
-            file, # type: ignore
+            repository._determine_suggested_file_handling(  # type: ignore
+                file,  # type: ignore
             [
                 {"state": "processed", "path": Path("file")},
                 {"state": "deprecated", "path": Path("file.deprecated")},
@@ -232,27 +233,32 @@ def test_determine_suggested_file_handling(monkeypatch: pytest.MonkeyPatch) -> N
         == AromeSuggestedFileHandling.LEAVE_AS_IS  # type: ignore[reportPrivateUsage]
     )
 
-    monkeypatch.setattr(downloader, "retrieve_download_information_for_file", lambda **kwargs: ("url", None)) # type: ignore
+    monkeypatch.setattr(downloader, "retrieve_download_information_for_file",
+                        lambda **kwargs: ("url", None))  # type: ignore
     assert (
-        repository._determine_suggested_file_handling(file, [{"state": "processed", "path": Path("file")}]) # type: ignore
+            repository._determine_suggested_file_handling(file, [{"state": "processed",
+                                                                  "path": Path("file")}])  # type: ignore
         == AromeSuggestedFileHandling.LEAVE_AS_IS  # type: ignore[reportPrivateUsage]
     )
     assert (
-        repository._determine_suggested_file_handling(file, [{"state": "deprecated", "path": Path("file")}]) # type: ignore
+            repository._determine_suggested_file_handling(file, [{"state": "deprecated",
+                                                                  "path": Path("file")}])  # type: ignore
         == AromeSuggestedFileHandling.UPDATE_DEPRECATED  # type: ignore[reportPrivateUsage]
     )
 
     monkeypatch.setattr(
         downloader,
         "retrieve_download_information_for_file",
-        lambda **kwargs: ("url", "file has been deprecated"), # type: ignore
+        lambda **kwargs: ("url", "file has been deprecated"),  # type: ignore
     )
     assert (
-        repository._determine_suggested_file_handling(file, [{"state": "processed", "path": Path("file")}]) # type: ignore
+            repository._determine_suggested_file_handling(file, [{"state": "processed",
+                                                                  "path": Path("file")}])  # type: ignore
         == AromeSuggestedFileHandling.DEPRECATE  # type: ignore[reportPrivateUsage]
     )
     assert (
-        repository._determine_suggested_file_handling(file, [{"state": "deprecated", "path": Path("file")}]) # type: ignore
+            repository._determine_suggested_file_handling(file, [{"state": "deprecated",
+                                                                  "path": Path("file")}])  # type: ignore
         == AromeSuggestedFileHandling.LEAVE_AS_IS  # type: ignore[reportPrivateUsage]
     )
 
@@ -280,7 +286,7 @@ def test_filter_dataset_by_locations_and_factors() -> None:
         coords={"time": [datetime(2026, 9, 22)], "latitude": [51.8, 52.0], "longitude": [5.7, 5.9]},
     )
 
-    result = HarmonieAromeRepository._filter_dataset_by_locations_and_factors( # type: ignore
+    result = HarmonieAromeRepository._filter_dataset_by_locations_and_factors(  # type: ignore
         dataset,
         locations=[(51.87, 5.71)],
         factors=["temperature", "missing_factor"],
@@ -294,7 +300,7 @@ def test_filter_dataset_by_locations_and_factors() -> None:
 def test_update_returns_success_or_timeout_when_no_files_are_available(monkeypatch: pytest.MonkeyPatch) -> None:
     """Test update results when the data platform has no files to process."""
     repository = HarmonieAromeRepository()
-    monkeypatch.setattr(repository, "get_files_available_for_download", lambda: []) # type: ignore
+    monkeypatch.setattr(repository, "get_files_available_for_download", lambda: [])  # type: ignore
     repository.knmi_data_platform_downloader.data_platform_quota_timeout = datetime.now(UTC) - timedelta(minutes=1)
 
     result, message = repository.update()
@@ -313,9 +319,9 @@ def test_process_file_updates_fails_when_more_than_half_the_files_fail(monkeypat
     monkeypatch.setattr(
         repository,
         "_process_file_update",
-        lambda file, existing_files, run_in_testmode: RepoUpdateResult.FAILURE, # type: ignore
+        lambda file, existing_files, run_in_testmode: RepoUpdateResult.FAILURE,  # type: ignore
     )
-    files = [{"filename": f"knmi_arome_2026092{index}00.tar", "size": 1} for index in range(3)] # type: ignore
+    files = [{"filename": f"knmi_arome_2026092{index}00.tar", "size": 1} for index in range(3)]  # type: ignore
 
     result, message = repository._process_file_updates(files, [], run_in_testmode=False)  # type: ignore[reportPrivateUsage]
 
@@ -340,8 +346,9 @@ def test_download_and_process_file_handles_download_outcomes(
     """Return failure for unavailable download steps and process successful downloads."""
     repository = HarmonieAromeRepository()
     downloader = repository.knmi_data_platform_downloader
-    monkeypatch.setattr(downloader, "retrieve_download_information_for_file", lambda **kwargs: download_information) # type: ignore
-    monkeypatch.setattr(downloader, "retrieve_file", lambda **kwargs: downloaded_file) # type: ignore
+    monkeypatch.setattr(downloader, "retrieve_download_information_for_file",
+                        lambda **kwargs: download_information)  # type: ignore
+    monkeypatch.setattr(downloader, "retrieve_file", lambda **kwargs: downloaded_file)  # type: ignore
     process_calls: list[tuple[str, Path]] = []
 
     def process_downloaded_file(file_name: str, tar_file: Path) -> RepoUpdateResult:
@@ -378,7 +385,7 @@ def test_process_downloaded_file_returns_failure_when_processing_raises(
     monkeypatch.setattr(
         "weather_provider_api.weather.sources.__old_knmi_sources.knmi.client.arome_repository."
         "process_knmi_arome_cy43_p1_tar_file_into_netcdf",
-        lambda **kwargs: (_ for _ in ()).throw(RuntimeError("conversion failed")), # type: ignore
+        lambda **kwargs: (_ for _ in ()).throw(RuntimeError("conversion failed")),  # type: ignore
     )
 
     result = repository._process_downloaded_file(  # type: ignore[reportPrivateUsage]
@@ -391,26 +398,29 @@ def test_process_downloaded_file_returns_failure_when_processing_raises(
 def test_process_file_update_dispatches_to_deprecate_or_download(monkeypatch: pytest.MonkeyPatch) -> None:
     """Dispatch the suggested handling action to the matching operation."""
     repository = HarmonieAromeRepository()
-    file = {"filename": "knmi_arome_2026092200.tar", "size": 1} # type: ignore
-    existing_files = [{"state": "processed", "path": Path("existing.nc")}] # type: ignore
+    file = {"filename": "knmi_arome_2026092200.tar", "size": 1}  # type: ignore
+    existing_files = [{"state": "processed", "path": Path("existing.nc")}]  # type: ignore
     calls: list[str] = []
 
     monkeypatch.setattr(
         repository,
         "_determine_suggested_file_handling",
-        lambda file, existing_files: AromeSuggestedFileHandling.DEPRECATE, # type: ignore
+        lambda file, existing_files: AromeSuggestedFileHandling.DEPRECATE,  # type: ignore
     )
-    monkeypatch.setattr(repository, "_deprecate_processed_files", lambda files: calls.append("deprecate")) # type: ignore
+    monkeypatch.setattr(repository, "_deprecate_processed_files",
+                        lambda files: calls.append("deprecate"))  # type: ignore
     assert repository._process_file_update(file, existing_files, run_in_testmode=False) == RepoUpdateResult.SUCCESS  # type: ignore[reportPrivateUsage]
 
     monkeypatch.setattr(
         repository,
         "_determine_suggested_file_handling",
-        lambda file, existing_files: AromeSuggestedFileHandling.UPDATE, # type: ignore
+        lambda file, existing_files: AromeSuggestedFileHandling.UPDATE,  # type: ignore
     )
     monkeypatch.setattr(
-        repository, "_download_and_process_file", lambda file: calls.append("download") or RepoUpdateResult.SUCCESS # type: ignore
-        )
+        repository,
+        "_download_and_process_file",
+        lambda file: calls.append("download") or RepoUpdateResult.SUCCESS,  # type: ignore
+    )
     assert repository._process_file_update(file, existing_files, run_in_testmode=False) == RepoUpdateResult.SUCCESS  # type: ignore
 
     assert calls == ["deprecate", "download"]

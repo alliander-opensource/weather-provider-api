@@ -8,7 +8,6 @@ from typing import Any
 import pandas as pd
 import xarray as xr
 from starlette.responses import FileResponse
-
 from weather_provider_api.weather.api.responses import (
     ResponseFormat,
     ScientificJSONResponse,
@@ -162,11 +161,7 @@ def _normalize_time_coordinate_for_netcdf(unserialized_data: xr.Dataset) -> xr.D
 
     time_index = unserialized_data.indexes.get("time")
     if isinstance(time_index, pd.DatetimeIndex):
-        time_index = (
-            time_index.tz_localize("UTC")
-            if time_index.tz is None
-            else time_index.tz_convert("UTC")
-        )
+        time_index = time_index.tz_localize("UTC") if time_index.tz is None else time_index.tz_convert("UTC")
     else:
         try:
             time_index = pd.to_datetime(unserialized_data.coords["time"].data, utc=True, errors="raise")

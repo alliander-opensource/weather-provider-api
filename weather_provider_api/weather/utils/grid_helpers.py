@@ -4,6 +4,7 @@
 
 
 import numpy as np
+
 from weather_provider_api.weather.utils.geo_position import GeoPosition
 
 

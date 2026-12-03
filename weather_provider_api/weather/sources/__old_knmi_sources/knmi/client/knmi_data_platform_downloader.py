@@ -79,7 +79,8 @@ class KNMIDataPlatFormDownloadClient:
             return None
 
         max_keys = (
-            min(max_files_allowed, _MAX_ALLOWED_FILES_PER_REQUEST) if max_files_allowed is not None
+            min(max_files_allowed, _MAX_ALLOWED_FILES_PER_REQUEST)
+            if max_files_allowed is not None
             else _MAX_ALLOWED_FILES_PER_REQUEST
         )
         max_files: int = (

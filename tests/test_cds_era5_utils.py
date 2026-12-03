@@ -8,9 +8,8 @@ from zipfile import ZipFile
 
 import numpy as np
 import pytest
-import xarray as xr
-
 import weather_provider_api.weather.sources.cds.client.era5_utils as era5_utils
+import xarray as xr
 from weather_provider_api.weather.sources.cds.client.cds_api_tools import CDSDataSets, CDSRequest
 
 
@@ -152,6 +151,7 @@ def test_download_era5_data_delegates_to_cds_client(tmp_path: Path, monkeypatch:
 
 def test_download_era5_data_reraises_client_errors(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """Test that CDS client failures are logged and propagated."""
+
     class FailingClient:
         def retrieve(self, **kwargs):
             raise RuntimeError("download failed")
@@ -278,8 +278,9 @@ def test_era5_update_month_by_month_includes_lower_bound_month(monkeypatch: pyte
     monkeypatch.setattr(
         era5_utils,
         "_era5_update_month",
-        lambda _settings, update_month, _test_mode: processed_months.append(update_month)
-                                                    or era5_utils.RepoUpdateResult.SUCCESS,
+        lambda _settings, update_month, _test_mode: (
+                processed_months.append(update_month) or era5_utils.RepoUpdateResult.SUCCESS
+        ),
     )
     starting_moment = datetime.now(UTC)
 

@@ -17,6 +17,7 @@ from weather_provider_api.weather.sources.cds.models.era5sl import ERA5SLModel
 from weather_provider_api.weather.utils.date_helpers import subtract_months
 from weather_provider_api.weather.utils.geo_position import GeoPosition
 
+
 # The get_weather() function is not part of the test, as it consists purely of function calls to other functions that
 # are already part of the testing regiment.
 # The _get_list_of_factors_to_drop() function is not part of the test as it only compares the passed list to a list of

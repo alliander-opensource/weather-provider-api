@@ -11,7 +11,6 @@ import numpy as np
 import pandas as pd
 import xarray as xr
 from loguru import logger
-
 from weather_provider_api.weather.base_models.repository import (
     RepoDataFetchResult,
     RepoUpdateResult,
@@ -127,10 +126,7 @@ class ActueleWaarnemingenRegisterRepository(WeatherRepositoryBase):
             )
             return RepoDataFetchResult.NO_DATA_AVAILABLE
 
-        logger.info(
-            f"Latest stored time {latest_time} is at least 5 minutes older than update "
-            f"moment {update_moment}."
-        )
+        logger.info(f"Latest stored time {latest_time} is at least 5 minutes older than update moment {update_moment}.")
         self._append_dataset(storage_dataset, new_data_ds)
         logger.info("File updated successfully with new data.")
         return RepoDataFetchResult.SUCCESS

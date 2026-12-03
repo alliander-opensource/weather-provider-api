@@ -46,8 +46,7 @@ def test_retrieve_weather(
         records = []
         while current_date <= end_date:
             records.extend(
-                {"station_code": station, "date": current_date.isoformat(), "TN": 10}
-                for station in station_codes
+                {"station_code": station, "date": current_date.isoformat(), "TN": 10} for station in station_codes
             )
             current_date += timedelta(days=1)
         return SimpleNamespace(status_code=200, text=json.dumps(records))

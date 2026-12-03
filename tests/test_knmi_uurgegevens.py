@@ -9,7 +9,6 @@ from types import SimpleNamespace
 import pytest
 import requests  # type: ignore
 import xarray as xr
-
 from weather_provider_api.weather.sources.__old_knmi_sources.knmi.models.uurgegevens import (
     UurgegevensModel,
 )
@@ -45,8 +44,7 @@ def test_retrieve_weather(
         params = kwargs["data"]
         station_codes = [int(station) for station in params["stns"].split(":")]
         records = [
-            {"station_code": station, "date": params["start"][:8], "hour": 1, "TD": 35}
-            for station in station_codes
+            {"station_code": station, "date": params["start"][:8], "hour": 1, "TD": 35} for station in station_codes
         ]
         return SimpleNamespace(status_code=200, text=json.dumps(records))
 

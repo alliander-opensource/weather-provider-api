@@ -34,9 +34,7 @@ def test_initialization_uses_environment_settings(monkeypatch: pytest.MonkeyPatc
     assert download_folder.is_dir()
 
 
-def test_initialization_uses_default_url_and_download_folder(
-    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
-) -> None:
+def test_initialization_uses_default_url_and_download_folder(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     monkeypatch.setenv("KNMI_DATA_PLATFORM_KEY", "environment-key")
     monkeypatch.delenv("KNMI_DATA_PLATFORM_URL", raising=False)
     monkeypatch.delenv("KNMI_DATA_PLATFORM_DOWNLOAD_FOLDER", raising=False)

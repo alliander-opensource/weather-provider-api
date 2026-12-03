@@ -37,8 +37,8 @@ def end():
 
 @pytest.fixture
 def observation_response():
-        """Return a minimal KNMI observations page response."""
-        html = """
+    """Return a minimal KNMI observations page response."""
+    html = """
         <table>
             <tr>
                 <th>Station</th>
@@ -62,7 +62,7 @@ def observation_response():
             </tr>
         </table>
         """
-        return SimpleNamespace(ok=True, status_code=200, text=html)
+    return SimpleNamespace(ok=True, status_code=200, text=html)
 
 
 def test_get_weather(
@@ -113,6 +113,7 @@ def test__download_weather_normalizes_observation_time(
 
 def test__retrieve_observation_moment_returns_aware_utc_fallback(monkeypatch: pytest.MonkeyPatch) -> None:
     """Test that locale failures return a timezone-aware UTC datetime."""
+
     def raise_locale_error(*args, **kwargs):  # type: ignore
         raise locale.Error("dutch locale unavailable")
 

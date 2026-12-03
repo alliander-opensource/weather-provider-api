@@ -9,7 +9,6 @@ import numpy as np
 import pandas as pd
 import pytest
 import xarray as xr
-
 from weather_provider_api.weather.api.responses import ResponseFormat
 from weather_provider_api.weather.api.schemas import (
     WeatherContentRequestQuery,
@@ -137,6 +136,6 @@ def test_file_or_text_response_netcdf_metadata(
     )
 
     assert response.media_type == expected_media_type
-    assert response.headers["content-disposition"].endswith(f"{expected_extension}\"")
+    assert response.headers["content-disposition"].endswith(f'{expected_extension}"')
     assert file_path is not None
     Path(file_path).unlink(missing_ok=True)

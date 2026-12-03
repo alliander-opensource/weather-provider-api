@@ -15,7 +15,6 @@ import requests  # type: ignore
 import xarray as xr
 from geopy.distance import great_circle  # type: ignore
 from loguru import logger
-
 from weather_provider_api.weather.sources.__old_knmi_sources.knmi.stations import (
     stations_actual,
     stations_actual_reversed,
@@ -121,12 +120,15 @@ def download_actuele_waarnemingen_weather() -> xr.Dataset | None:
             if "wind_direction" in knmi_site_df:
                 knmi_site_df["wind_direction"] = knmi_site_df["wind_direction"].str.strip("\n")
 
-            knmi_site_df["STN"] = knmi_site_df["station"].apply(lambda x: stations_actual_reversed[x.upper()]) # type: ignore
+            knmi_site_df["STN"] = knmi_site_df["station"].apply(
+                lambda x: stations_actual_reversed[x.upper()])  # type: ignore
 
             stations_actual_indexed = stations_actual.set_index("STN")
 
-            knmi_site_df["lat"] = knmi_site_df["STN"].apply(lambda x: stations_actual_indexed.loc[x, "lat"]) # type: ignore
-            knmi_site_df["lon"] = knmi_site_df["STN"].apply(lambda x: stations_actual_indexed.loc[x, "lon"]) # type: ignore
+            knmi_site_df["lat"] = knmi_site_df["STN"].apply(
+                lambda x: stations_actual_indexed.loc[x, "lat"])  # type: ignore
+            knmi_site_df["lon"] = knmi_site_df["STN"].apply(
+                lambda x: stations_actual_indexed.loc[x, "lon"])  # type: ignore
             knmi_site_df = knmi_site_df.drop("station", axis="columns")
 
             # Rebuild the index

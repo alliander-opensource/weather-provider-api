@@ -7,9 +7,8 @@ from pathlib import Path
 
 import numpy as np
 import pytest
-import xarray as xr
-
 import weather_provider_api.weather.base_models.repository as repository_module
+import xarray as xr
 from weather_provider_api.weather.base_models.repository import (
     RepoDataFetchResult,
     RepoUpdateResult,

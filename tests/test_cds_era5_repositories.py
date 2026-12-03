@@ -8,7 +8,6 @@ from pathlib import Path
 import numpy as np
 import pytest
 import xarray as xr
-
 from weather_provider_api.weather.base_models.repository import RepoDataFetchResult, RepoUpdateResult
 from weather_provider_api.weather.sources.cds.client.era5land_repository import ERA5LandRepository
 from weather_provider_api.weather.sources.cds.client.era5sl_repository import ERA5SLRepository
@@ -99,7 +98,7 @@ def test_update_stops_when_cleanup_fails(
     repository: ERA5LandRepository | ERA5SLRepository, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Test that update does not start a download after cleanup failure."""
-    monkeypatch.setattr(type(repository), "cleanup_storage", lambda self: RepoUpdateResult.FAILURE) # type: ignore
+    monkeypatch.setattr(type(repository), "cleanup_storage", lambda self: RepoUpdateResult.FAILURE)  # type: ignore
 
     result, message = repository.update()
 

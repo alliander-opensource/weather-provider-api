@@ -9,7 +9,6 @@ from pathlib import Path
 
 import pytest
 import requests  # type: ignore
-
 from weather_provider_api.weather.sources.__old_knmi_sources.knmi.client.knmi_data_platform_downloader import (
     KNMIDataPlatFormDownloadClient,
 )
@@ -138,9 +137,7 @@ def test_retrieve_file_list_paginates_and_respects_max_files(monkeypatch: pytest
 
 
 @pytest.mark.parametrize("status_code", [404, 500])
-def test_retrieve_file_list_returns_none_for_known_error_responses(
-    monkeypatch: pytest.MonkeyPatch, status_code: int
-):
+def test_retrieve_file_list_returns_none_for_known_error_responses(monkeypatch: pytest.MonkeyPatch, status_code: int):
     """Known API errors abort file-list retrieval without raising."""
     downloader = _build_downloader(monkeypatch)
     monkeypatch.setattr(requests, "get", lambda *args, **kwargs: _MockResponse(status_code, text="failed"))
@@ -175,9 +172,7 @@ def test_retrieve_download_information_rejects_missing_url(monkeypatch: pytest.M
         downloader.retrieve_download_information_for_file("file.nc", "dataset", "1.0")
 
 
-def test_retrieve_file_reuses_matching_file_and_downloads_missing_file(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-):
+def test_retrieve_file_reuses_matching_file_and_downloads_missing_file(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     """Reuse a correctly sized local file and download a missing one."""
     downloader = _build_downloader(monkeypatch)
     downloader.download_folder = tmp_path

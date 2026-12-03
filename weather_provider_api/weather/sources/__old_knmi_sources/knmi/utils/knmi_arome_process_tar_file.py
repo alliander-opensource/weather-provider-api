@@ -15,7 +15,6 @@ import numpy as np
 import pandas as pd
 import xarray as xr
 from loguru import logger
-
 from weather_provider_api.weather.sources.__old_knmi_sources.knmi.knmi_factors import arome_factors
 
 
@@ -53,9 +52,7 @@ def process_knmi_arome_cy43_p1_tar_file_into_netcdf(
     _convert_grib_files_to_netcdf(temporary_directory, datetime_tag)
 
     # After conversion we should merge the netCDF4 files into a single file
-    merged_netcdf_file_path = _merge_netcdf_files_in_directory(
-        temporary_directory, target_netcdf_file_name
-    )
+    merged_netcdf_file_path = _merge_netcdf_files_in_directory(temporary_directory, target_netcdf_file_name)
     if merged_netcdf_file_path is None:
         logger.error(f"Failed to merge netCDF files in temporary directory: {temporary_directory}")
         return None
@@ -183,8 +180,7 @@ def _process_grib_message_to_dataset(
     """
     # Establish the message's measurement level
     message_level_type = "_".join(
-        re.findall("[A-Z][^A-Z]*", str(grib_message["typeOfLevel"]))
-        ).lower()  # type: ignore[union-attr]
+        re.findall("[A-Z][^A-Z]*", str(grib_message["typeOfLevel"]))).lower()  # type: ignore[union-attr]
     message_level_value = str(grib_message["level"])  # type: ignore[union-attr]
 
     # Process the messages weather factor
@@ -222,7 +218,7 @@ def _process_grib_message_to_dataset(
     mindex_coords: xr.Coordinates = xr.Coordinates.from_pandas_multiindex(dataset_coords["coord"], "coord")
     dataset_coords.pop("coord")  # Remove the MultiIndex from coords
     message_dataset = xr.Dataset(data_vars=dataset_data_dict, coords=dataset_coords)
-    message_dataset = message_dataset.assign_coords(coords=mindex_coords) # type: ignore
+    message_dataset = message_dataset.assign_coords(coords=mindex_coords)  # type: ignore
     message_dataset.time.encoding["units"] = "seconds since 1970-01-01T00:00:00Z"
 
     return message_dataset
@@ -277,9 +273,7 @@ def _build_lat_lon_grid(grib_message: dict[str, Any]) -> tuple[list[float], list
     return latitudes, longitudes
 
 
-def _merge_netcdf_files_in_directory(
-    temporary_directory: str, target_netcdf_file_name: str
-) -> Path | None:
+def _merge_netcdf_files_in_directory(temporary_directory: str, target_netcdf_file_name: str) -> Path | None:
     """Merge all netCDF files in the specified temporary directory into a single netCDF file.
 
     The merged file will be saved in the same directory with the target filename.

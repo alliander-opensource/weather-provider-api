@@ -9,7 +9,6 @@ from typing import Any
 
 import numpy as np
 import pytest
-
 from weather_provider_api.weather.sources.__old_knmi_sources.knmi.utils import knmi_arome_process_tar_file as processor
 
 
@@ -163,11 +162,12 @@ def test_convert_grib_file_skips_unsupported_grid_messages(tmp_path: Path, monke
 
     class FakeStream:
         """Fake stream for testing."""
+
         def items(self):
             """Return a (fake) list of GRIB messages."""
             return [("ignored", {"gridType": "reduced_gg"})]
 
-    monkeypatch.setattr(processor.cfgrib, "FileStream", lambda path: FakeStream()) # type: ignore
+    monkeypatch.setattr(processor.cfgrib, "FileStream", lambda path: FakeStream())  # type: ignore
 
     processor._convert_grib_file_to_netcdf(grib_file, netcdf_directory, "2026092200")  # type: ignore
 
@@ -180,8 +180,8 @@ def test_process_tar_file_returns_none_when_merge_fails(tmp_path: Path, monkeypa
     target_directory = tmp_path / "target"
     target_directory.mkdir()
     _make_tar_file(tar_file)
-    monkeypatch.setattr(processor, "_convert_grib_files_to_netcdf", lambda *args: None) # type: ignore
-    monkeypatch.setattr(processor, "_merge_netcdf_files_in_directory", lambda *args: None) # type: ignore
+    monkeypatch.setattr(processor, "_convert_grib_files_to_netcdf", lambda *args: None)  # type: ignore
+    monkeypatch.setattr(processor, "_merge_netcdf_files_in_directory", lambda *args: None)  # type: ignore
 
     result = processor.process_knmi_arome_cy43_p1_tar_file_into_netcdf(
         tar_file, target_directory, "result.nc", "2026092200"
@@ -197,7 +197,7 @@ def test_move_merged_netcdf_file_returns_none_for_os_errors(
     """Convert move failures into an explicit no-result value."""
     source = tmp_path / "source.nc"
     source.touch()
-    monkeypatch.setattr(processor.shutil, "move", lambda *args: (_ for _ in ()).throw(error)) # type: ignore
+    monkeypatch.setattr(processor.shutil, "move", lambda *args: (_ for _ in ()).throw(error))  # type: ignore
 
     assert processor._move_merged_netcdf_file_to_target_location(source, tmp_path) is None  # type: ignore
 

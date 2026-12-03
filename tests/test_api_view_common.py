@@ -8,10 +8,9 @@ from types import SimpleNamespace
 
 import numpy as np
 import pytest
+import weather_provider_api.weather.api.common as api_view_common
 import xarray as xr
 from fastapi import BackgroundTasks, HTTPException, Response
-
-import weather_provider_api.weather.api.common as api_view_common
 from weather_provider_api.weather.api.responses import ResponseFormat
 from weather_provider_api.weather.api.schemas import (
     WeatherContentRequestQuery,
@@ -37,7 +36,7 @@ def _request_args() -> tuple[WeatherContentRequestQuery, WeatherFormattingReques
 
 def _weather_dataset() -> xr.Dataset:
     return xr.Dataset(
-        {"temperature": (("time", "lat", "lon"), np.ones((1, 1, 1)))} ,
+        {"temperature": (("time", "lat", "lon"), np.ones((1, 1, 1)))},
         coords={"time": ["2026-09-22T00:00:00"], "lat": [52.0], "lon": [5.0]},
     )
 
@@ -73,15 +72,15 @@ def test_get_weather_response_fetches_formats_and_registers_cleanup(monkeypatch:
     calls: dict[str, object] = {}
 
     class FakeController:
-        def get_weather(self, *args, **kwargs): # type: ignore
+        def get_weather(self, *args, **kwargs):  # type: ignore
             calls["get_weather"] = (args, kwargs)
             return _weather_dataset()
 
-        def convert_names_and_units(self, *args, **kwargs): # type: ignore
+        def convert_names_and_units(self, *args, **kwargs):  # type: ignore
             calls["convert"] = (args, kwargs)
             return _weather_dataset()
 
-    def fake_serializer(*args, **kwargs): # type: ignore
+    def fake_serializer(*args, **kwargs):  # type: ignore
         calls["serializer"] = (args, kwargs)
         return Response(content=b"ok"), "temporary-response-file"
 
@@ -152,13 +151,13 @@ def test_get_weather_response_uses_explicit_response_coordinates(monkeypatch: py
     captured: dict[str, object] = {}
 
     class FakeController:
-        def get_weather(self, *args, **kwargs): # type: ignore
+        def get_weather(self, *args, **kwargs):  # type: ignore
             return _weather_dataset()
 
-        def convert_names_and_units(self, *args, **kwargs): # type: ignore
+        def convert_names_and_units(self, *args, **kwargs):  # type: ignore
             return _weather_dataset()
 
-    def fake_serializer(*args, **kwargs): # type: ignore
+    def fake_serializer(*args, **kwargs):  # type: ignore
         captured["coordinates"] = args[-1]
         return Response(content=b"ok"), None
 
@@ -186,7 +185,7 @@ def test_get_weather_response_translates_missing_file_to_404(monkeypatch: pytest
     """Test that missing repository files become a 404 HTTP exception."""
     ret_args, fmt_args = _request_args()
     fake_controller = SimpleNamespace(
-        get_weather=lambda *args, **kwargs: (_ for _ in ()).throw(FileNotFoundError("missing.nc")) # type: ignore
+        get_weather=lambda *args, **kwargs: (_ for _ in ()).throw(FileNotFoundError("missing.nc"))  # type: ignore
     )
     monkeypatch.setattr(api_view_common, "controller", fake_controller)
 
@@ -204,7 +203,7 @@ def test_get_weather_response_translates_missing_file_to_404(monkeypatch: pytest
 def test_get_weather_response_returns_404_for_no_data(monkeypatch: pytest.MonkeyPatch) -> None:
     """Test that an empty controller result becomes a 404 HTTP exception."""
     ret_args, fmt_args = _request_args()
-    fake_controller = SimpleNamespace(get_weather=lambda *args, **kwargs: None) # type: ignore
+    fake_controller = SimpleNamespace(get_weather=lambda *args, **kwargs: None)  # type: ignore
     monkeypatch.setattr(api_view_common, "controller", fake_controller)
 
     with pytest.raises(HTTPException) as error:
